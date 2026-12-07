@@ -19,6 +19,9 @@ ENTRY = (
     "he missed the exit."
 )
 
+# Sealed-scorer gate (RULES.txt): entry.txt must be UTF-8, 1-200 chars.
+assert 1 <= len(ENTRY) <= 200, f"entry length {len(ENTRY)} outside 1-200 gate"
+
 
 def main():
     out_dir = os.environ.get("ENTRY_OUTPUT_DIR", "/output")
